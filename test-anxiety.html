@@ -1,0 +1,433 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חרדת בחינות</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: one calm reading column on a cool "exam paper" ground; answer-sheet bubbles as the recurring motif */
+:root {
+  --paper: #F1F4F6;
+  --sheet: #FFFFFF;
+  --ink: #1E272E;
+  --muted: #56636D;
+  --line: #D3DBE1;
+  --accent: #2C6B70;
+  --accent-soft: #DDEBEA;
+  --mark: #F4DC5A;
+  --warn: #A8552F;
+  --font-display: "Secular One", "Assistant", "Arial Hebrew", Arial, sans-serif;
+  --font-body: "Assistant", "Arial Hebrew", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11171B; --sheet: #192127; --ink: #E4EAED; --muted: #9AA8B1;
+    --line: #2B363E; --accent: #72B8B4; --accent-soft: #1C3133; --mark: #8C7A1E; --warn: #E0936C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11171B; --sheet: #192127; --ink: #E4EAED; --muted: #9AA8B1;
+  --line: #2B363E; --accent: #72B8B4; --accent-soft: #1C3133; --mark: #8C7A1E; --warn: #E0936C;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  direction: rtl;
+}
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 3.5rem;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 9vw, 4.4rem); }
+h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0; max-width: 75ch; }
+*, *::before, *::after { box-sizing: border-box; }
+.eyebrow { font-size: .85rem; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
+section { display: grid; gap: 1.1rem; }
+.lead { font-size: 1.3rem; color: var(--muted); }
+.hl { background: linear-gradient(transparent 55%, var(--mark) 55%, var(--mark) 92%, transparent 92%); padding-inline: .1em; }
+
+/* hero */
+.hero { display: grid; gap: 1.25rem; padding-top: 1rem; }
+.bubbles { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: .95rem; }
+.bubble {
+  width: 2rem; height: 2rem; border-radius: 50%;
+  border: 2px solid var(--ink); display: inline-grid; place-items: center;
+  font-weight: 700; font-size: .9rem; color: var(--ink); background: var(--sheet);
+}
+.bubble.filled { background: var(--ink); color: var(--paper); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem 2rem; margin-top: .5rem; }
+.stat { display: grid; gap: .1rem; align-content: start; min-width: 0; }
+.stat b { font-family: var(--font-display); font-weight: 400; font-size: 1.9rem; color: var(--accent); }
+.stat span { font-size: 1rem; color: var(--muted); line-height: 1.5; }
+
+/* symptoms */
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.sym { border-top: 2px solid var(--ink); padding-top: .75rem; display: grid; gap: .35rem; min-width: 0; }
+.sym ul { margin: 0; padding-inline-start: 1.1rem; color: var(--muted); }
+
+/* curve */
+.figure { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; overflow-x: auto; }
+.figure svg { display: block; width: 100%; min-width: 30rem; height: auto; }
+.figure figcaption { font-size: .95rem; color: var(--muted); margin-top: .5rem; }
+figure { margin: 0; }
+
+/* quiz */
+.quiz { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: grid; gap: 0; }
+.q { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: center; padding-block: .85rem; border-bottom: 1px dashed var(--line); }
+.q:last-of-type { border-bottom: 0; }
+.q p { font-size: 1.05rem; }
+.q-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-inline-end: .35rem; }
+.opts { display: flex; gap: .45rem; border: 0; padding: 0; margin: 0; }
+.opts legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt span {
+  width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid var(--muted);
+  display: grid; place-items: center; font-weight: 700; font-size: .85rem; cursor: pointer;
+  color: var(--muted); background: var(--sheet); transition: background .15s, color .15s, border-color .15s;
+}
+.opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt span:hover { border-color: var(--ink); color: var(--ink); }
+.legend-row { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .92rem; color: var(--muted); padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+.legend-row b { color: var(--ink); }
+.result { margin-top: 1rem; padding: 1rem; border-radius: 8px; background: var(--accent-soft); display: grid; gap: .4rem; }
+.result .score { font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.meter { height: .5rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.note { font-size: .9rem; color: var(--muted); }
+.btn {
+  font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+  border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  padding: .55rem 1.3rem; border-radius: 99px; justify-self: start;
+}
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 34rem) {
+  .q { grid-template-columns: 1fr; }
+}
+
+/* breathing */
+.breath { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2rem; align-items: center; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+.orb-box { width: 11rem; height: 11rem; display: grid; place-items: center; }
+.orb {
+  width: 11rem; height: 11rem; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--accent-soft), var(--accent));
+  transform: scale(.55); display: grid; place-items: center;
+  transition-property: transform; transition-timing-function: ease-in-out;
+}
+.orb-label { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.breath-text { display: grid; gap: .75rem; min-width: 0; }
+.breath-controls { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.count { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .95rem; }
+@media (max-width: 34rem) {
+  .breath { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .breath-controls { justify-content: center; }
+  .btn { justify-self: center; }
+}
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline > li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1rem; position: relative; padding-bottom: 1.6rem; }
+.timeline > li:not(:last-child)::before { content: ""; position: absolute; right: 1.15rem; top: 2.4rem; bottom: 0; width: 2px; background: var(--line); }
+.timeline .bubble { width: 2.4rem; height: 2.4rem; }
+.timeline h3 { margin-bottom: .3rem; padding-top: .3rem; }
+.timeline ul { margin: 0; padding-inline-start: 1.1rem; }
+.timeline > li > div { min-width: 0; }
+.timeline ul li { margin-bottom: .3rem; }
+@media (min-width: 48rem) {
+  .timeline > li > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; }
+  .timeline h3 { margin-bottom: 0; }
+}
+
+/* thoughts */
+.pairs { display: grid; gap: .8rem; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .8rem; align-items: center; }
+.pair .from { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--warn); text-decoration-thickness: 2px; }
+.pair .to { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; }
+.pair .arrow { color: var(--accent); font-weight: 700; }
+@media (max-width: 34rem) {
+  .pair { grid-template-columns: 1fr; gap: .3rem; }
+  .pair .arrow { display: none; }
+}
+
+/* help */
+.help { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.help > div { border-top: 2px solid var(--accent); padding-top: .75rem; display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.phone { font-family: var(--font-display); font-size: 1.6rem; color: var(--accent); user-select: all; }
+.callout { border-inline-start: 4px solid var(--warn); padding: .6rem 1rem; background: var(--sheet); border-radius: 0 6px 6px 0; }
+footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .meter i, .opt span { transition: none !important; }
+}
+</style>
+
+<div class="wrap" lang="he" dir="rtl">
+
+  <header class="hero">
+    <div class="bubbles" aria-hidden="true">
+      <span class="bubble">א</span><span class="bubble">ב</span><span class="bubble filled">ג</span><span class="bubble">ד</span>
+      <span>שאלה 1 מתוך 1</span>
+    </div>
+    <h1>חרדת בחינות</h1>
+    <p class="lead">הלב דופק, הידיים מזיעות, ופתאום כל מה שלמדת נעלם. זו תחושה מוכרת לרוב התלמידים והסטודנטים, ויש דרכים מוכחות <span class="hl">להרגיע אותה</span>.</p>
+    <div class="stat-row">
+      <div class="stat"><b>1 מכל 4–5</b><span>תלמידים חווים חרדת בחינות ברמה שפוגעת בציון</span></div>
+      <div class="stat"><b>10 דק׳</b><span>של כתיבת מחשבות לפני בחינה יכולות לשפר ביצוע</span></div>
+      <div class="stat"><b>6 שניות</b><span>נשיפה ארוכה מאיטה את הדופק</span></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="what">
+    <span class="eyebrow">מה זה בעצם</span>
+    <h2 id="what">פעמון אזעקה שמצלצל בזמן הלא נכון</h2>
+    <p>חרדת בחינות היא תגובת לחץ חזקה סביב מבחנים. הגוף מפרש את הבחינה כאיום ומפעיל מערכת "הילחם או ברח": הלב מאיץ, השרירים נדרכים, והמוח מפנה משאבים מהחשיבה והזיכרון אל ההישרדות. לכן אפשר לדעת את החומר היטב ועדיין "להיתקע" מולו.</p>
+    <p>מעט לחץ הוא דבר טוב. הוא מחדד את הקשב ונותן אנרגיה. הבעיה מתחילה כשהלחץ עובר סף מסוים ומתחיל להפריע.</p>
+    <div class="grid4">
+      <div class="sym"><h3>בגוף</h3><ul><li>דופק מהיר, הזעה</li><li>כאבי בטן או בחילה</li><li>כאבי ראש, רעד</li><li>קושי להירדם</li></ul></div>
+      <div class="sym"><h3>במחשבות</h3><ul><li>"אני הולך/ת להיכשל"</li><li>"ריק" בראש בזמן הבחינה</li><li>קושי להתרכז בשאלה</li><li>השוואה לאחרים</li></ul></div>
+      <div class="sym"><h3>ברגש</h3><ul><li>פחד, עצבנות</li><li>תחושת חוסר אונים</li><li>תסכול וכעס על עצמי</li><li>בושה אחרי הבחינה</li></ul></div>
+      <div class="sym"><h3>בהתנהגות</h3><ul><li>דחיינות בלמידה</li><li>הימנעות ממבחנים</li><li>שינון כפייתי עד הרגע האחרון</li><li>יציאה מוקדמת מהבחינה</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="curve">
+    <span class="eyebrow">עקומת הלחץ</span>
+    <h2 id="curve">כמה לחץ זה בדיוק מספיק?</h2>
+    <p>חוק ירקס־דודסון מתאר את הקשר בין רמת העוררות לביצוע: כשהלחץ נמוך מדי חסרה מוטיבציה, כשהוא גבוה מדי החשיבה נחסמת. המטרה היא להגיע לאמצע, ולא להיפטר מהלחץ לגמרי.</p>
+    <figure class="figure">
+      <svg viewBox="0 0 560 270" role="img" aria-label="עקומה בצורת פעמון: הביצוע עולה עם הלחץ עד נקודה מיטבית ואז יורד">
+        <rect x="200" y="20" width="160" height="200" fill="var(--accent-soft)"/>
+        <line x1="40" y1="220" x2="530" y2="220" stroke="var(--muted)" stroke-width="1.5"/>
+        <line x1="530" y1="220" x2="530" y2="20" stroke="var(--muted)" stroke-width="1.5"/>
+        <path d="M520 205 C 430 200, 340 40, 280 40 S 130 200, 50 208" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="280" cy="40" r="6" fill="var(--ink)"/>
+        <text x="280" y="248" text-anchor="middle" fill="var(--ink)" font-size="15" font-family="Assistant, Arial, sans-serif" font-weight="700">אזור מיטבי</text>
+        <text x="455" y="248" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="Assistant, Arial, sans-serif">מעט מדי: שעמום, דחיינות</text>
+        <text x="110" y="248" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="Assistant, Arial, sans-serif">יותר מדי: הצפה, "ריק" בראש</text>
+        <text x="545" y="125" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="Assistant, Arial, sans-serif" transform="rotate(90 545 125)">ביצוע</text>
+        <text x="45" y="265" text-anchor="start" fill="var(--muted)" font-size="13" font-family="Assistant, Arial, sans-serif">לחץ גבוה ←</text>
+        <text x="525" y="265" text-anchor="end" fill="var(--muted)" font-size="13" font-family="Assistant, Arial, sans-serif">לחץ נמוך</text>
+      </svg>
+      <figcaption>הביצוע הטוב ביותר מגיע ברמת לחץ בינונית. רוב הכלים בדף הזה נועדו להחזיר אותך מצד שמאל של העקומה אל האמצע.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="check">
+    <span class="eyebrow">בדיקה עצמית</span>
+    <h2 id="check">איפה אני על העקומה?</h2>
+    <p>סמנו לכל משפט באיזו תדירות הוא נכון לגביכם בתקופת מבחנים. זה שאלון היכרות קצר ולא אבחון.</p>
+    <form class="quiz" id="quiz" novalidate>
+      <div class="legend-row" aria-hidden="true">
+        <span><b>0</b> אף פעם</span><span><b>1</b> לפעמים</span><span><b>2</b> לעתים קרובות</span><span><b>3</b> כמעט תמיד</span>
+      </div>
+      <div id="questions"></div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="score" id="score">0 / 24</div>
+        <div class="meter"><i id="meter"></i></div>
+        <p id="verdict">ענית על 0 מתוך 8 משפטים.</p>
+      </div>
+      <div style="display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap">
+        <button type="reset" class="btn ghost" id="reset">ניקוי תשובות</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="breathe">
+    <span class="eyebrow">תרגיל של דקה</span>
+    <h2 id="breathe">נשימה שמורידה דופק</h2>
+    <div class="breath">
+      <div class="orb-box"><div class="orb" id="orb"><span class="orb-label" id="orb-label">מוכנים?</span></div></div>
+      <div class="breath-text">
+        <p>שאיפה דרך האף במשך 4 שניות, נשיפה איטית דרך הפה במשך 6 שניות. נשיפה ארוכה מהשאיפה מפעילה את מערכת העצבים הפאראסימפתטית, זו שאחראית על הרגיעה. שישה מחזורים לוקחים דקה אחת, ואפשר לעשות את זה גם בשקט באמצע בחינה.</p>
+        <div class="breath-controls">
+          <button class="btn" id="breath-btn" type="button">התחלת תרגיל</button>
+          <span class="count" id="breath-count">0 / 6 מחזורים</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="plan">
+    <span class="eyebrow">תכנית פעולה</span>
+    <h2 id="plan">מהשבוע שלפני ועד אחרי הבחינה</h2>
+    <ol class="timeline">
+      <li><span class="bubble" aria-hidden="true">א</span><div><h3>שבוע לפני</h3><ul>
+        <li>חלקו את החומר ליחידות קטנות ושבצו אותן בלוח זמנים. משימה ברורה מפחיתה דחיינות.</li>
+        <li>תרגלו על מבחנים קודמים בתנאי זמן אמיתיים. ככל שהבחינה מוכרת יותר, היא מאיימת פחות.</li>
+        <li>למדו בהפסקות קבועות: 25–45 דקות למידה, 5–10 דקות מנוחה.</li>
+      </ul></div></li>
+      <li><span class="bubble" aria-hidden="true">ב</span><div><h3>ערב לפני</h3><ul>
+        <li>חזרה קלה על סיכומים, בלי חומר חדש.</li>
+        <li>הכינו מראש את כל מה שצריך: תעודה, כלי כתיבה, מחשבון, בקבוק מים.</li>
+        <li>שינה של 7–9 שעות שווה יותר משעות לילה נוספות של שינון. הזיכרון מתגבש בזמן השינה.</li>
+      </ul></div></li>
+      <li><span class="bubble" aria-hidden="true">ג</span><div><h3>בבוקר הבחינה</h3><ul>
+        <li>ארוחת בוקר קלה ומים. כדאי להימנע מעודף קפאין שמגביר רעד ודופק.</li>
+        <li>הגיעו מעט מוקדם, אבל התרחקו מחברים שמתחקרים זה את זה על החומר.</li>
+        <li>כתבו על דף במשך כמה דקות מה מדאיג אתכם. "פריקה" של הדאגות על הנייר משחררת זיכרון עבודה.</li>
+      </ul></div></li>
+      <li><span class="bubble" aria-hidden="true">ד</span><div><h3>במהלך הבחינה</h3><ul>
+        <li>קראו את כל השאלות והתחילו מזו שהכי קלה לכם, כדי לצבור ביטחון.</li>
+        <li>נתקעתם? סמנו את השאלה, עברו הלאה וחזרו אליה בסוף.</li>
+        <li>שימו לב לגוף: שלוש נשימות ארוכות, כפות רגליים על הרצפה, כתפיים למטה.</li>
+      </ul></div></li>
+      <li><span class="bubble filled" aria-hidden="true">ה</span><div><h3>אחרי הבחינה</h3><ul>
+        <li>תנו לעצמכם הפסקה לפני שבודקים תשובות עם אחרים.</li>
+        <li>שאלו מה עבד ומה כדאי לשנות בפעם הבאה, בלי להאשים את עצמכם על כל טעות.</li>
+        <li>ציון אחד הוא נקודת מידע, לא הגדרה של מי שאתם.</li>
+      </ul></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="thoughts">
+    <span class="eyebrow">עבודה עם מחשבות</span>
+    <h2 id="thoughts">לנסח מחדש את מה שהראש אומר</h2>
+    <p>המחשבות שלנו לפני בחינה הן לרוב קיצוניות יותר מהמציאות. אין צורך לשכנע את עצמכם שהכל מושלם. מספיק למצוא ניסוח מאוזן ונכון יותר.</p>
+    <div class="pairs">
+      <div class="pair"><span class="from">אני בטוח/ה שאכשל.</span><span class="arrow" aria-hidden="true">←</span><span class="to">למדתי, ואני יכול/ה לענות על חלק גדול מהשאלות.</span></div>
+      <div class="pair"><span class="from">כולם מוכנים יותר ממני.</span><span class="arrow" aria-hidden="true">←</span><span class="to">אין לי דרך לדעת מה אחרים יודעים. אני מתמקד/ת בדף שלי.</span></div>
+      <div class="pair"><span class="from">אם אקבל ציון נמוך, הכל נגמר.</span><span class="arrow" aria-hidden="true">←</span><span class="to">זו בחינה אחת. יש מועדים נוספים, עבודות ודרכים אחרות להשתפר.</span></div>
+      <div class="pair"><span class="from">הלב שלי דופק, משהו לא בסדר.</span><span class="arrow" aria-hidden="true">←</span><span class="to">זה הגוף שמתכונן. הדופק יירגע תוך כמה דקות.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="help">
+    <span class="eyebrow">לא חייבים לבד</span>
+    <h2 id="help">מתי ולמי לפנות</h2>
+    <p>כדאי לבקש עזרה כשהחרדה גורמת להימנעות ממבחנים, פוגעת בציונים למרות למידה טובה, או מלווה בכאבים גופניים ובקשיי שינה לאורך זמן. חרדת בחינות מגיבה היטב לטיפול, בעיקר לטיפול קוגניטיבי־התנהגותי (CBT).</p>
+    <div class="help">
+      <div><h3>יועץ/ת בית הספר</h3><p>הכתובת הראשונה לתלמידים. אפשר גם לפנות לפסיכולוג/ית החינוכי/ת דרך הייעוץ.</p></div>
+      <div><h3>התאמות בבחינות</h3><p>תלמידים עם חרדת בחינות מאובחנת יכולים לבקש התאמות, כמו תוספת זמן או בחינה בחדר נפרד. ההגשה נעשית דרך בית הספר או דיקנאט הסטודנטים.</p></div>
+      <div><h3>ער״ן – עזרה ראשונה נפשית</h3><span class="phone">1201</span><p>קו חם, אנונימי, 24 שעות ביממה. יש גם צ׳אט באתר.</p></div>
+    </div>
+    <p class="callout">אם יש מחשבות על פגיעה עצמית, חשוב לדבר מיד עם מבוגר/ת קרוב/ה או להתקשר לער״ן <b>1201</b>. במצב חירום: מד״א <b>101</b>.</p>
+  </section>
+
+  <footer>המידע בדף הוא לצורכי הסברה ואינו מחליף ייעוץ מקצועי. השאלון אינו כלי אבחוני.</footer>
+</div>
+
+<script>
+(function () {
+  var items = [
+    "ימים לפני בחינה אני מתקשה להירדם.",
+    "בזמן הבחינה הלב דופק מהר או שהידיים רועדות.",
+    "אני יודע/ת את החומר, אבל בבחינה הוא נמחק לי מהראש.",
+    "אני חושב/ת הרבה על מה יקרה אם אכשל.",
+    "אני דוחה את הלמידה כי עצם המחשבה עליה מלחיצה.",
+    "אני מרגיש/ה שכולם מוכנים יותר ממני.",
+    "יש לי כאבי בטן, בחילה או כאבי ראש לפני בחינות.",
+    "אחרי הבחינה אני ממשיך/ה לחשוב על כל טעות."
+  ];
+  var labels = ["אף פעם", "לפעמים", "לעתים קרובות", "כמעט תמיד"];
+  var host = document.getElementById("questions");
+  items.forEach(function (text, i) {
+    var row = document.createElement("div");
+    row.className = "q";
+    var p = document.createElement("p");
+    p.id = "q" + i + "-text";
+    p.innerHTML = '<span class="q-num">' + (i + 1) + '.</span>';
+    p.appendChild(document.createTextNode(text));
+    var fs = document.createElement("fieldset");
+    fs.className = "opts";
+    fs.setAttribute("aria-labelledby", p.id);
+    labels.forEach(function (lab, v) {
+      var l = document.createElement("label");
+      l.className = "opt";
+      l.title = lab;
+      l.innerHTML = '<input type="radio" id="q' + i + 'v' + v + '" name="q' + i + '" value="' + v + '" aria-label="' + lab + '"><span>' + v + '</span>';
+      fs.appendChild(l);
+    });
+    row.appendChild(p);
+    row.appendChild(fs);
+    host.appendChild(row);
+  });
+
+  var form = document.getElementById("quiz");
+  function update() {
+    var sum = 0, answered = 0;
+    for (var i = 0; i < items.length; i++) {
+      var c = form.querySelector('input[name="q' + i + '"]:checked');
+      if (c) { sum += +c.value; answered++; }
+    }
+    var max = items.length * 3;
+    document.getElementById("score").textContent = sum + " / " + max;
+    document.getElementById("meter").style.width = (sum / max * 100) + "%";
+    var v = document.getElementById("verdict");
+    if (answered < items.length) {
+      v.textContent = "ענית על " + answered + " מתוך " + items.length + " משפטים.";
+    } else if (sum <= 7) {
+      v.textContent = "רמת לחץ נמוכה. זה הלחץ הרגיל שעוזר להתרכז. הכלים שבהמשך יעזרו לשמור על המצב.";
+    } else if (sum <= 15) {
+      v.textContent = "רמת לחץ בינונית. הלחץ מתחיל להפריע לפעמים. כדאי לבנות תכנית למידה ולתרגל את הנשימה לפני הבחינה הבאה.";
+    } else {
+      v.textContent = "רמת לחץ גבוהה. נראה שהחרדה פוגעת בך. כדאי לשתף יועץ/ת או איש/אשת מקצוע ולבדוק אפשרות להתאמות בבחינות.";
+    }
+  }
+  form.addEventListener("change", update);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  form.addEventListener("reset", function () { setTimeout(update, 0); });
+  update();
+
+  // breathing
+  var orb = document.getElementById("orb"), lab = document.getElementById("orb-label"),
+      btn = document.getElementById("breath-btn"), cnt = document.getElementById("breath-count");
+  var IN = 4, OUT = 6, CYCLES = 6, timer = null, running = false, cycle = 0, tick = null;
+  function setPhase(scale, secs, text) {
+    orb.style.transitionDuration = secs + "s";
+    orb.style.transform = "scale(" + scale + ")";
+    var left = secs;
+    lab.textContent = text + " " + left;
+    clearInterval(tick);
+    tick = setInterval(function () {
+      left--;
+      if (left > 0) lab.textContent = text + " " + left;
+    }, 1000);
+  }
+  function inhale() {
+    if (!running) return;
+    if (cycle >= CYCLES) { stop("כל הכבוד"); return; }
+    setPhase(1, IN, "שאיפה");
+    timer = setTimeout(exhale, IN * 1000);
+  }
+  function exhale() {
+    if (!running) return;
+    setPhase(.55, OUT, "נשיפה");
+    timer = setTimeout(function () {
+      cycle++;
+      cnt.textContent = cycle + " / " + CYCLES + " מחזורים";
+      inhale();
+    }, OUT * 1000);
+  }
+  function stop(msg) {
+    running = false;
+    clearTimeout(timer); clearInterval(tick);
+    orb.style.transitionDuration = "1s";
+    orb.style.transform = "scale(.55)";
+    lab.textContent = msg;
+    btn.textContent = "התחלת תרגיל";
+  }
+  btn.addEventListener("click", function () {
+    if (running) { stop("עצרנו"); return; }
+    running = true; cycle = 0;
+    cnt.textContent = "0 / " + CYCLES + " מחזורים";
+    btn.textContent = "עצירה";
+    inhale();
+  });
+})();
+</script>
