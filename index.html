@@ -1,4 +1,8 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
 <meta charset="utf-8">
+<meta name="description" content="חרדת בחינות: הסבר, שאלון עצמי, תרגילי נשימה והרפיה ותכנית פעולה">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>חרדת בחינות</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -154,6 +158,20 @@ figure { margin: 0; }
   .timeline h3 { margin-bottom: 0; }
 }
 
+/* self-regulation */
+.regulation { display: grid; gap: 1rem; margin-top: .5rem; scroll-margin-top: 1rem; }
+.reg-title { font-size: 1.5rem; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.ex { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: grid; gap: .75rem; align-content: start; min-width: 0; }
+.ex-meta { font-size: .92rem; font-weight: 700; color: var(--accent); }
+.ex-steps { margin: 0; padding-inline-start: 1.4rem; display: grid; gap: .45rem; }
+.ex-steps li::marker { font-weight: 700; color: var(--accent); }
+.ex-links { display: grid; gap: .35rem; border-top: 1px dashed var(--line); padding-top: .75rem; font-size: 1rem; }
+.ex-links span { font-size: .9rem; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
 /* thoughts */
 .pairs { display: grid; gap: .8rem; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .8rem; align-items: center; }
@@ -175,7 +193,24 @@ footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line
 @media (prefers-reduced-motion: reduce) {
   .orb, .meter i, .opt span { transition: none !important; }
 }
+
+/* comments */
+.comments { display: grid; gap: 1.1rem; }
+.c-form { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: grid; gap: .8rem; }
+.c-form label { display: grid; gap: .3rem; font-weight: 600; font-size: 1rem; }
+.c-form input, .c-form textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .75rem; width: 100%; }
+.c-form textarea { min-height: 7rem; resize: vertical; }
+.c-form input:focus-visible, .c-form textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.c-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.c-status { font-size: .95rem; color: var(--muted); min-height: 1.4em; }
+.c-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.c-item { border-inline-start: 3px solid var(--accent); background: var(--sheet); border-radius: 0 8px 8px 0; padding: .75rem 1rem; display: grid; gap: .25rem; }
+.c-meta { font-size: .9rem; color: var(--muted); }
+.c-meta b { color: var(--ink); }
+.c-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
+</head>
+<body>
 
 <div class="wrap" lang="he" dir="rtl">
 
@@ -271,21 +306,25 @@ footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line
         <li>חלקו את החומר ליחידות קטנות ושבצו אותן בלוח זמנים. משימה ברורה מפחיתה דחיינות.</li>
         <li>תרגלו על מבחנים קודמים בתנאי זמן אמיתיים. ככל שהבחינה מוכרת יותר, היא מאיימת פחות.</li>
         <li>למדו בהפסקות קבועות: 25–45 דקות למידה, 5–10 דקות מנוחה.</li>
+        <li>תרגלו כל יום 5–10 דקות נשימה סרעפתית ופעם ביום הרפיית ג׳ייקובסון (<a href="#regulation">התרגילים מפורטים למטה</a>). מה שמתורגל בזמן רגוע זמין גם בזמן לחץ.</li>
       </ul></div></li>
       <li><span class="bubble" aria-hidden="true">ב</span><div><h3>ערב לפני</h3><ul>
         <li>חזרה קלה על סיכומים, בלי חומר חדש.</li>
         <li>הכינו מראש את כל מה שצריך: תעודה, כלי כתיבה, מחשבון, בקבוק מים.</li>
         <li>שינה של 7–9 שעות שווה יותר משעות לילה נוספות של שינון. הזיכרון מתגבש בזמן השינה.</li>
+        <li>לפני השינה עשו סבב מלא של הרפיית ג׳ייקובסון בשכיבה. הוא עוזר להירדם כשהראש עדיין עסוק בבחינה.</li>
       </ul></div></li>
       <li><span class="bubble" aria-hidden="true">ג</span><div><h3>בבוקר הבחינה</h3><ul>
         <li>ארוחת בוקר קלה ומים. כדאי להימנע מעודף קפאין שמגביר רעד ודופק.</li>
         <li>הגיעו מעט מוקדם, אבל התרחקו מחברים שמתחקרים זה את זה על החומר.</li>
         <li>כתבו על דף במשך כמה דקות מה מדאיג אתכם. "פריקה" של הדאגות על הנייר משחררת זיכרון עבודה.</li>
+        <li>לפני הכניסה לכיתה: 5–10 נשימות סרעפתיות איטיות, עם נשיפה ארוכה מהשאיפה.</li>
       </ul></div></li>
       <li><span class="bubble" aria-hidden="true">ד</span><div><h3>במהלך הבחינה</h3><ul>
         <li>קראו את כל השאלות והתחילו מזו שהכי קלה לכם, כדי לצבור ביטחון.</li>
         <li>נתקעתם? סמנו את השאלה, עברו הלאה וחזרו אליה בסוף.</li>
-        <li>שימו לב לגוף: שלוש נשימות ארוכות, כפות רגליים על הרצפה, כתפיים למטה.</li>
+        <li>מרגישים שהלחץ עולה? הניחו את העט ועשו שלוש נשימות סרעפתיות, עם כפות רגליים על הרצפה.</li>
+        <li>גרסה שקטה של ג׳ייקובסון שאף אחד לא רואה: כווצו אגרופים וכתפיים כלפי האוזניים ל־5 שניות, ואז שחררו בבת אחת. אפשר לחזור על זה פעמיים או שלוש.</li>
       </ul></div></li>
       <li><span class="bubble filled" aria-hidden="true">ה</span><div><h3>אחרי הבחינה</h3><ul>
         <li>תנו לעצמכם הפסקה לפני שבודקים תשובות עם אחרים.</li>
@@ -293,6 +332,47 @@ footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line
         <li>ציון אחד הוא נקודת מידע, לא הגדרה של מי שאתם.</li>
       </ul></div></li>
     </ol>
+
+    <div class="regulation" id="regulation">
+      <h3 class="reg-title">תרגילי ויסות עצמי</h3>
+      <p>שני תרגילים שמרגיעים את הגוף ישירות, דרך הנשימה ודרך השרירים. הם עובדים הכי טוב כשמתרגלים אותם באופן קבוע לפני תקופת המבחנים, ולא רק ברגע הלחץ.</p>
+      <div class="ex-grid">
+        <article class="ex">
+          <h3>נשימה סרעפתית (נשימת בטן)</h3>
+          <p class="ex-meta">5–10 דקות ביום · בשכיבה או בישיבה</p>
+          <p>בזמן לחץ נוטים לנשום מהר ומהחזה. נשימה איטית שמניעה את הסרעפת, השריר שמתחת לריאות, מאטה את הדופק ומאותתת לגוף שאין סכנה.</p>
+          <ol class="ex-steps">
+            <li>שבו בנוח או שכבו על הגב. הניחו יד אחת על החזה ויד אחת על הבטן, מעט מעל הטבור.</li>
+            <li>שאפו לאט דרך האף במשך כ־4 שניות. היד שעל הבטן עולה, והיד שעל החזה כמעט לא זזה.</li>
+            <li>נשפו לאט דרך שפתיים מעט מכווצות, כאילו נושפים דרך קשית, במשך כ־6 שניות. הבטן יורדת.</li>
+            <li>המשיכו כך 5–10 דקות. אם מופיעה סחרחורת, חזרו לנשימה רגילה לכמה רגעים.</li>
+            <li>כשהתרגיל נעשה קל בשכיבה, תרגלו אותו בישיבה ליד שולחן, כמו בבחינה.</li>
+          </ol>
+          <div class="ex-links">
+            <span>סרטוני הדגמה:</span>
+            <a href="https://www.youtube.com/watch?v=cckfIeglQ6Q" target="_blank" rel="noopener">תרגול נשימה סרעפתית יחד עם תומר (YouTube)</a>
+            <a href="https://www.youtube.com/watch?v=7Gt-RwLBPaQ" target="_blank" rel="noopener">נשימה סרעפתית, קצר ולעניין (YouTube)</a>
+          </div>
+        </article>
+        <article class="ex">
+          <h3>הרפיית שרירים מתקדמת לפי ג׳ייקובסון</h3>
+          <p class="ex-meta">10–15 דקות · בישיבה או בשכיבה, במקום שקט</p>
+          <p>חרדה מכווצת את השרירים, לרוב בלי שנשים לב. בשיטה של אדמונד ג׳ייקובסון מכווצים קבוצת שרירים ואז משחררים אותה, וכך לומדים לזהות מתח ולהרפות אותו.</p>
+          <ol class="ex-steps">
+            <li>לכל קבוצת שרירים: כווצו בחוזקה, אבל בלי כאב, במשך כ־5 שניות תוך שאיפה.</li>
+            <li>שחררו בבת אחת עם נשיפה, והישארו 15–20 שניות בהרפיה. שימו לב להבדל בין מתח לרפיון.</li>
+            <li>עברו לפי הסדר: כפות ידיים (אגרוף) ← זרועות ← מצח וגבות ← עיניים ולסת ← כתפיים וצוואר ← גב וחזה ← בטן ← ירכיים ← שוקיים וכפות רגליים.</li>
+            <li>בסוף הסבב שבו בשקט דקה או שתיים ונשמו נשימות סרעפתיות.</li>
+            <li>יש פציעה או כאב באזור מסוים? דלגו עליו או כווצו בעדינות.</li>
+          </ol>
+          <div class="ex-links">
+            <span>סרטוני הדגמה:</span>
+            <a href="https://www.maccabi4u.co.il/maccabi_circles/mental_health/self_care/jacobson/" target="_blank" rel="noopener">שיטת ג׳ייקובסון, הדרכה מוקלטת (מכבי שירותי בריאות)</a>
+            <a href="https://safeplace.cet.ac.il/movie/%D7%94%D7%A8%D7%A4%D7%99%D7%99%D7%AA-%D7%92%D7%99%D7%99%D7%A7%D7%95%D7%91%D7%A1%D7%95%D7%9F/" target="_blank" rel="noopener">הרפיית ג׳ייקובסון, אנימציה לילדים ולנוער (מקום בטוח, מט״ח)</a>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="thoughts">
@@ -313,10 +393,24 @@ footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line
     <p>כדאי לבקש עזרה כשהחרדה גורמת להימנעות ממבחנים, פוגעת בציונים למרות למידה טובה, או מלווה בכאבים גופניים ובקשיי שינה לאורך זמן. חרדת בחינות מגיבה היטב לטיפול, בעיקר לטיפול קוגניטיבי־התנהגותי (CBT).</p>
     <div class="help">
       <div><h3>יועץ/ת בית הספר</h3><p>הכתובת הראשונה לתלמידים. אפשר גם לפנות לפסיכולוג/ית החינוכי/ת דרך הייעוץ.</p></div>
-      <div><h3>התאמות בבחינות</h3><p>תלמידים עם חרדת בחינות מאובחנת יכולים לבקש התאמות, כמו תוספת זמן או בחינה בחדר נפרד. ההגשה נעשית דרך בית הספר או דיקנאט הסטודנטים.</p></div>
+      <div><h3>התאמות בבחינות</h3><p>במקרים מסוימים אפשר לבקש התאמות בבחינה, כמו תוספת זמן או חדר נפרד, גם בגלל קושי רגשי. ההחלטה מתקבלת בוועדה, לרוב על סמך מסמכים מאיש מקצוע. כדאי לברר עם יועץ/ת בית הספר או עם יחידת הנגישות בדיקנאט מה הנהלים אצלכם.</p></div>
       <div><h3>ער״ן – עזרה ראשונה נפשית</h3><span class="phone">1201</span><p>קו חם, אנונימי, 24 שעות ביממה. יש גם צ׳אט באתר.</p></div>
     </div>
     <p class="callout">אם יש מחשבות על פגיעה עצמית, חשוב לדבר מיד עם מבוגר/ת קרוב/ה או להתקשר לער״ן <b>1201</b>. במצב חירום: מד״א <b>101</b>.</p>
+  </section>
+
+  <section aria-labelledby="comments" class="comments">
+    <span class="eyebrow">תגובות</span>
+    <h2 id="comments">מה עוזר לכם?</h2>
+    <p>שתפו טיפ, שאלה או חוויה. התגובות מוצגות לכל מי שנכנס לדף, לכן אל תכתבו פרטים מזהים או מידע אישי רגיש.</p>
+    <form class="c-form" id="c-form" novalidate>
+      <label>שם או כינוי<input name="name" id="c-name" maxlength="40" required autocomplete="nickname"></label>
+      <label>תגובה<textarea name="text" id="c-text" maxlength="1500" required></textarea></label>
+      <div class="c-hp" aria-hidden="true"><label>לא למילוי<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="c-btn">שליחת תגובה</button>
+      <p class="c-status" id="c-status" aria-live="polite"></p>
+    </form>
+    <ol class="c-list" id="c-list"></ol>
   </section>
 
   <footer>המידע בדף הוא לצורכי הסברה ואינו מחליף ייעוץ מקצועי. השאלון אינו כלי אבחוני.</footer>
@@ -431,3 +525,43 @@ footer { font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line
   });
 })();
 </script>
+<script>
+(function () {
+  var API = "/api/comments";
+  var list = document.getElementById("c-list"), form = document.getElementById("c-form"),
+      status = document.getElementById("c-status"), btn = document.getElementById("c-btn");
+  var fmt = new Intl.DateTimeFormat("he-IL", { dateStyle: "medium", timeStyle: "short" });
+  function render(items) {
+    list.textContent = "";
+    if (!items.length) { var e = document.createElement("li"); e.className = "c-meta"; e.textContent = "עדיין אין תגובות. אפשר להיות הראשונים."; list.appendChild(e); return; }
+    items.forEach(function (c) {
+      var li = document.createElement("li"); li.className = "c-item";
+      var m = document.createElement("div"); m.className = "c-meta";
+      var b = document.createElement("b"); b.textContent = c.name; m.appendChild(b);
+      m.appendChild(document.createTextNode(" · " + fmt.format(new Date(c.date))));
+      var t = document.createElement("p"); t.className = "c-text"; t.textContent = c.text;
+      li.appendChild(m); li.appendChild(t); list.appendChild(li);
+    });
+  }
+  function load() {
+    fetch(API).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(render)
+      .catch(function () { list.textContent = ""; status.textContent = "התגובות זמינות רק באתר שפורסם ב-Netlify."; });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), text = form.text.value.trim();
+    if (!name || !text) { status.textContent = "צריך למלא שם ותגובה."; return; }
+    btn.disabled = true; status.textContent = "שולח...";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name, text: text, website: form.website.value }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
+      .then(function () { form.text.value = ""; status.textContent = "תודה! התגובה פורסמה."; load(); })
+      .catch(function (d) { status.textContent = (d && d.error) || "השליחה נכשלה. נסו שוב מאוחר יותר."; })
+      .then(function () { btn.disabled = false; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
